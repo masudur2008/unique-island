@@ -1,0 +1,38 @@
+name: Build unsigned release APK
+
+# Builds the release APK without any key and puts it on the `unsigned` branch.
+# Signing happens outside GitHub, so the key never touches this repository.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: bash ./gradlew --no-daemon --max-workers=4 assembleRelease
+      - name: Align and push to the unsigned branch
+        run: |
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir -p /tmp/out
+          "$bt/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk /tmp/out/app-release-aligned.apk
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan unsigned
+          git rm -rfq .
+          cp /tmp/out/app-release-aligned.apk .
+          echo "$GITHUB_SHA" > SOURCE_SHA
+          git add app-release-aligned.apk SOURCE_SHA
+          git commit -qm "Unsigned release APK for $GITHUB_SHA"
+          git push -f origin unsigned
