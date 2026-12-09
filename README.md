@@ -3,7 +3,7 @@
 **A capsule around the camera of any Android phone** — notifications with reply, music with synced lyrics,
 timers, calls, download progress, payments, navigation, charging and system events.
 
-[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-6C5CE7?style=for-the-badge&labelColor=1C1B22)](https://github.com/masudur2008/unique-island/releases/latest)
+[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-6C5CE7?style=for-the-badge&labelColor=1C1B22)](https://github.com/sxftsumo/unique-island/releases/latest)
 ![Signed release](https://img.shields.io/badge/release-signed-2ea44f?style=flat-square)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
@@ -28,7 +28,7 @@ activity that collapses into a floating bubble next to the island.
 
 ## Install
 
-1. Download `UniqueIsland.apk` from [Releases](https://github.com/masudur2008/unique-island/releases/latest).
+1. Download `UniqueIsland.apk` from [Releases](https://github.com/sxftsumo/unique-island/releases/latest).
 2. Open it on the phone. Android may ask you to allow installing from this source — allow it.
 3. **Allow restricted settings** when the system offers it (Settings → Apps → Unique Island → ⋮).
 4. Turn on **Accessibility → Unique Island** so the capsule can be drawn, and **Notification access**

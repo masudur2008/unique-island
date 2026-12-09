@@ -28,7 +28,7 @@ class NetworkBoundsTest {
             assertFalse(url, sameHttpsOrigin(original, url))
     }
     @Test fun updaterOnlyAcceptsAssetsFromTheActualRepository() {
-        val path = "https://github.com/masudur2008/unique-island/releases/download/v2.0.0/UniqueIsland.apk"
+        val path = "https://github.com/sxftsumo/unique-island/releases/download/v2.0.0/UniqueIsland.apk"
         assertTrue(UpdateDownloadPolicy.isReleaseAssetUrl(path))
         // Имя владельца в ссылке GitHub отдаёт в том регистре, в каком он в профиле
         assertTrue(UpdateDownloadPolicy.isReleaseAssetUrl(path.replace("masudur0411", "Masudur0411")))

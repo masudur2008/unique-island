@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 💬 Ask a question
-    url: https://github.com/masudur2008/unique-island/discussions
+    url: https://github.com/sxftsumo/unique-island/discussions
     about: Ask for help or discuss ideas in GitHub Discussions
   - name: 📖 Read the documentation
-    url: https://github.com/masudur2008/unique-island#install
+    url: https://github.com/sxftsumo/unique-island#install
     about: Check the README first — installation, permissions and known issues

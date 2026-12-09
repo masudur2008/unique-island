@@ -9,7 +9,7 @@ internal object UpdateDownloadPolicy {
      * Release assets are downloaded only from this project's own GitHub repository: the updater
      * must never follow a link to a foreign repo, even if it comes inside a release description.
      */
-    private val repos = setOf("masudur2008/unique-island")
+    private val repos = setOf("sxftsumo/unique-island", "masudur2008/unique-island")
     private val assetHosts = setOf("release-assets.githubusercontent.com", "objects.githubusercontent.com", "github-releases.githubusercontent.com")
 
     fun isReleaseAssetUrl(value: String): Boolean = secureUri(value)?.let { uri ->
