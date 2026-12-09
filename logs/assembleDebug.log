@@ -1,0 +1,83 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugAidl
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/face/FaceGlyph.kt:74:45 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/face/FaceGlyph.kt:75:45 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/face/FaceGlyph.kt:76:45 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/face/FaceGlyph.kt:77:45 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/face/FaceGlyph.kt:88:36 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/island/Common.kt:225:85 'static field HAPTIC_FEEDBACK_ENABLED: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/island/Common.kt:583:22 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/island/Common.kt:588:22 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/island/Common.kt:589:22 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/island/Compact.kt:285:87 Condition is always 'true'.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/island/Expanded.kt:743:47 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/island/RecordingPresentation.kt:13:43 'val Icons.Rounded.ScreenShare: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.ScreenShare.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/service/IslandBackdropBlur.kt:134:19 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/service/LiveParser.kt:213:20 'field bigContentView: RemoteViews!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/service/LiveParser.kt:213:40 'field contentView: RemoteViews!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/service/LiveParser.kt:213:57 'field headsUpContentView: RemoteViews!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/ui/screens/ExtrasScreen.kt:66:47 'val Icons.Rounded.DirectionsWalk: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.DirectionsWalk.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/ui/screens/FeaturesScreen.kt:261:88 'val Icons.Rounded.AlignHorizontalLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.AlignHorizontalLeft.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/ui/screens/FeaturesScreen.kt:261:127 'val Icons.Rounded.AlignHorizontalRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.AlignHorizontalRight.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/ui/screens/FeaturesScreen.kt:384:47 'val Icons.Rounded.AlignHorizontalRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.AlignHorizontalRight.
+w: file:///home/runner/work/unique-island/unique-island/app/src/main/java/com/masud/uniqueisland/ui/screens/FeaturesScreen.kt:398:47 'val Icons.Rounded.ManageSearch: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.ManageSearch.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796826953939.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/unique-island/unique-island/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 51s
+37 actionable tasks: 37 executed
