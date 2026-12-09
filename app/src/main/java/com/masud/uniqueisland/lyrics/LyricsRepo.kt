@@ -26,7 +26,7 @@ data class FoundLyrics(val lines: List<LyricLine>, val synced: Boolean)
  * потом NetEase — там много русской и азиатской музыки.
  */
 object LyricsRepo {
-    private const val UA = "UniqueIsland/2.0.0 (https://github.com/masudur0411/unique-island)"
+    private const val UA = "UniqueIsland/2.1.0 (https://github.com/masudur2008/unique-island)"
 
     private val cache = LyricsCache()
     private val backoff = LyricsProviderBackoff()
