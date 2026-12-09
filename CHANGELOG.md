@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.1]
+
+- In-app updates and all project links now use the new GitHub account **sxftsumo/unique-island**
+  (the old masudur2008 links still redirect). Install 2.1.1 once by hand; later updates arrive in the app.
+
 ## [2.1.0]
 
 New look for the app, after **Aether Island**.
