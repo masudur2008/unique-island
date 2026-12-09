@@ -1,0 +1,25 @@
+name: Publish signed release
+
+# Publishes the signed APK pushed to the `signed` branch as a GitHub release.
+on:
+  push:
+    branches: [signed]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: signed
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(cat TAG)
+          gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$tag" UniqueIsland.apk -R "$GITHUB_REPOSITORY" --target main \
+            --title "Unique Island $tag" --notes-file NOTES.md --latest
