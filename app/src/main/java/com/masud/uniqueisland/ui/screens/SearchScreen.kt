@@ -72,6 +72,7 @@ private fun searchCatalog(): List<SearchItem> {
         SearchItem(tr("Цвет текста", "Text color"), appearance, Screen.COLORS, "цвет шрифт текст капсула карточка сводка font text color capsule card brief"),
         SearchItem("Liquid Glass", appearance, Screen.COLORS, "стекло плотность блики прозрачность glass reflections density material"),
         SearchItem(tr("Шрифт острова", "Island font"), appearance, Screen.FONT, "системный жирный начертание текст font bold typeface text"),
+        SearchItem(tr("Тема приложения", "App theme"), appearance, Screen.APP_THEME, "тема тёмная светлая акцент стекло material you theme dark light accent glass colour color"),
         SearchItem(tr("Раскрытие острова", "Island expansion"), appearance, Screen.ANIM, "жидкое анимация пружина упругость скорость liquid expansion animation spring motion speed elasticity HyperOS"),
         SearchItem(tr("Карточки под строкой состояния", "Cards below the status bar"), appearance, Screen.ANIM, "положение статус бар размещение placement wide card"),
         SearchItem(tr("Эффекты", "Effects"), appearance, Screen.EFFECTS, "эквалайзер кадры батарея свечение blur fps frame rate battery glow equalizer"),

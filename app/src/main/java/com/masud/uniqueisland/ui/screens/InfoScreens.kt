@@ -1,4 +1,5 @@
 package com.masud.uniqueisland.ui.screens
+import com.masud.uniqueisland.ui.aetherCard
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -251,7 +252,7 @@ fun AppInfoScreen(open: (Screen) -> Unit) {
 @Composable
 private fun AppHeader(version: String, update: UpdateState) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Ui.Card).padding(vertical = 26.dp, horizontal = 20.dp),
+        Modifier.fillMaxWidth().aetherCard(RoundedCornerShape(20.dp)).padding(vertical = 26.dp, horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // Как значок приложения на рабочем столе: капсула на сиреневом

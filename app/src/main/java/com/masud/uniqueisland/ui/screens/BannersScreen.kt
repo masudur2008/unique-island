@@ -1,4 +1,5 @@
 package com.masud.uniqueisland.ui.screens
+import com.masud.uniqueisland.ui.aetherCard
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -53,7 +54,7 @@ fun BannersScreen(onBack: () -> Unit) {
 
     Page(tr("Системные плашки", "System banners"), onBack) {
         Box(
-            Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(24.dp)).background(Ui.Card)
+            Modifier.fillMaxWidth().padding(top = 8.dp).aetherCard(RoundedCornerShape(20.dp))
                 .padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
             Text(

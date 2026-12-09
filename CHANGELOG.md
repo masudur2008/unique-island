@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.1.0]
+
+New look for the app, after **Aether Island**.
+
+- Settings, home and setup screens restyled with Aether Island's theme: an accent-built Material 3 palette,
+  liquid glass panels with a lit rim over a soft colour backdrop, solid colour icon tiles, upper-case category
+  labels, segmented selectors and a Material 3 bottom navigation bar.
+- New studio header on every tab: app icon, name and a status pill (Active / Ready / Setup needed) that opens
+  Permissions.
+- Home: the island switch is now a master power card that lists missing permissions as chips.
+- New **Appearance → App theme**: Light / Dark / System, liquid glass on or off, Material You colours and an
+  accent colour (swatches or a custom hue). It changes only the app's screens; the island looks as before.
+- Titles use Inter Display.
+- The island, its services and every setting work exactly as in 2.0.0.
+- License: Unique Island is now GPL-3.0 (Aether-derived code). See NOTICE.md.
+
 ## [2.0.0]
 
 First release of **Unique Island**.

@@ -16,18 +16,30 @@ val Inter = FontFamily(
     Font(R.font.inter_bold, FontWeight.Bold),
 )
 
+/**
+ * Inter Display — the display cut of Inter, bundled with Aether Island (SIL OFL 1.1, docs/licenses/Inter-OFL.txt).
+ * Used for page titles and headers so the app reads like Aether's studio screens.
+ */
+val InterDisplay = FontFamily(
+    Font(R.font.inter_display_400, FontWeight.Normal),
+    Font(R.font.inter_display_500, FontWeight.Medium),
+    Font(R.font.inter_display_700, FontWeight.Bold),
+    Font(R.font.inter_display_700, FontWeight.ExtraBold),
+)
+
 private fun TextStyle.inter() = copy(fontFamily = Inter)
+private fun TextStyle.display() = copy(fontFamily = InterDisplay)
 
 /** Shared type scale for lists, forms, navigation and dialogs across the app. */
 val InterTypography: Typography = Typography().let { t ->
     t.copy(
-        displayLarge = t.displayLarge.inter(),
-        displayMedium = t.displayMedium.inter(),
-        displaySmall = t.displaySmall.inter(),
-        headlineLarge = t.headlineLarge.inter(),
-        headlineMedium = t.headlineMedium.inter(),
-        headlineSmall = t.headlineSmall.inter(),
-        titleLarge = t.titleLarge.inter(),
+        displayLarge = t.displayLarge.display(),
+        displayMedium = t.displayMedium.display(),
+        displaySmall = t.displaySmall.display(),
+        headlineLarge = t.headlineLarge.display(),
+        headlineMedium = t.headlineMedium.display(),
+        headlineSmall = t.headlineSmall.display(),
+        titleLarge = t.titleLarge.display(),
         titleMedium = t.titleMedium.inter().copy(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium),
         titleSmall = t.titleSmall.inter().copy(fontSize = 15.sp, lineHeight = 20.sp),
         bodyLarge = t.bodyLarge.inter().copy(fontSize = 17.sp, lineHeight = 24.sp),

@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 package com.masud.uniqueisland.ui.screens
 
+import com.masud.uniqueisland.ui.aetherCard
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -212,7 +214,7 @@ private fun rememberBackdropAvailability(): Boolean {
 
 @Composable
 fun <T> ChoiceStrip(values: List<T>, selected: T, title: (T) -> String, onSelect: (T) -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Ui.Card).selectableGroup()) {
+    Column(Modifier.fillMaxWidth().aetherCard(RoundedCornerShape(20.dp)).selectableGroup()) {
         values.forEachIndexed { index, value ->
             val checked = selected == value
             Row(Modifier.fillMaxWidth().background(if (checked) Ui.Primary.copy(alpha = 0.08f) else Color.Transparent)

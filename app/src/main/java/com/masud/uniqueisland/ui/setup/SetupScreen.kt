@@ -136,12 +136,8 @@ internal fun SetupFlow(
 
     val palette = Ui
     Box(Modifier.fillMaxSize().background(palette.Bg)) {
-        Canvas(Modifier.matchParentSize()) {
-            drawRect(Brush.radialGradient(listOf(palette.PreviewStart, Color.Transparent),
-                center = Offset(size.width * 0.94f, 0f), radius = size.width * 0.95f))
-            drawRect(Brush.radialGradient(listOf(palette.PreviewEnd, Color.Transparent),
-                center = Offset(size.width * 0.09f, size.height), radius = size.width * 0.96f))
-        }
+        // Aether Island's liquid glass colour field behind the wizard (plain background on the flat theme).
+        com.masud.uniqueisland.ui.glass.ThemedBackdrop()
         Column(
             Modifier.fillMaxHeight().fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(horizontal = 22.dp),
@@ -253,15 +249,15 @@ internal fun SetupFlow(
 
 @Composable
 private fun SetupTitle(title: String, text: String) {
-    Text(title, color = Ui.Text, fontSize = 30.sp, lineHeight = 34.sp,
-        fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+    Text(title, color = Ui.Text, style = MaterialTheme.typography.headlineMedium, fontSize = 30.sp, lineHeight = 34.sp,
+        fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
     Text(text, color = Ui.Sub, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
 }
 
 @Composable
 private fun SetupEmblem(icon: ImageVector) {
     val palette = Ui
-    val disc = if (palette.isLight) palette.ValueBg else Color(0xFF243631)
+    val disc = palette.PrimaryContainer
     Box(Modifier.size(104.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.matchParentSize()) {
             drawCircle(Brush.radialGradient(listOf(palette.Primary.copy(alpha = 0.28f), Color.Transparent)))

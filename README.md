@@ -89,7 +89,9 @@ News, help and builds: **https://t.me/aether_family**
 
 ## Credits
 
-- Font **Inter** — SIL OFL 1.1
+- App screens styled after **Aether Island** by masudur0411 (<https://github.com/masudur0411/AetherIsland>),
+  based on **Smart Island** by Animesh Gupta — GPL-3.0. See [NOTICE.md](NOTICE.md)
+- Fonts **Inter** and **Inter Display** — SIL OFL 1.1
 - Icons **Ionicons** — MIT
 - **Shizuku** API — for the optional face-only mode
 - Idea and behaviour inspired by the PC version
@@ -97,4 +99,9 @@ News, help and builds: **https://t.me/aether_family**
 
 ## License
 
-© 2026 Masud. All rights reserved. The source is public for transparency; builds are free to install.
+Unique Island is free software: you can redistribute it and/or modify it under the terms of the
+**GNU General Public License v3.0** — see [LICENSE](LICENSE).
+
+Since 2.1.0 the app's screens use code adapted from Aether Island (masudur0411), which is based on
+Smart Island by Animesh Gupta, both under the GPL v3. Credits and the bundled fonts' licences (SIL OFL 1.1)
+are listed in [NOTICE.md](NOTICE.md) and [THIRD_PARTY_FONTS.md](THIRD_PARTY_FONTS.md).

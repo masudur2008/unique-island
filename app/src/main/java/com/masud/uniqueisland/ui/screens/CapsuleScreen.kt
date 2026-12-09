@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Opacity
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.BatterySaver
 import androidx.compose.material.icons.rounded.BlurCircular
 import androidx.compose.material.icons.rounded.BlurOn
@@ -137,6 +138,10 @@ fun CapsuleScreen(open: (Screen) -> Unit) {
             GroupItem(Pos.Last, Icons.Rounded.AutoAwesome, tr("Эффекты", "Effects"), effectsSummary(s),
                 color = Tile.Purple, newFeatures = setOf(NewFeature.TRACK_RHYTHM), onClick = { open(Screen.EFFECTS) }) { Arrow() }
         }
+
+        SectionHeader(tr("Приложение", "App"))
+        GroupItem(Pos.Single, Icons.Rounded.Contrast, tr("Тема приложения", "App theme"),
+            appThemeSummary(), color = Tile.Blue, onClick = { open(Screen.APP_THEME) }) { Arrow() }
     }
 }
 

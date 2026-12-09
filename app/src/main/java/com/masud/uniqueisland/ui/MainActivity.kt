@@ -111,6 +111,13 @@ import com.masud.uniqueisland.ui.screens.PlayerAppearanceScreen
 import com.masud.uniqueisland.ui.screens.PermissionsScreen
 import com.masud.uniqueisland.ui.screens.SizeScreen
 import com.masud.uniqueisland.ui.screens.TestsScreen
+import com.masud.uniqueisland.ui.screens.AppThemeScreen
+import com.masud.uniqueisland.ui.glass.ThemedBackdrop
+import com.masud.uniqueisland.ui.glass.LocalLiquidGlass
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.ui.text.style.TextOverflow
 import com.masud.uniqueisland.ui.setup.SetupScreen
 import com.masud.uniqueisland.service.KeepAliveService
 import com.masud.uniqueisland.update.UpdateChecker
@@ -118,6 +125,7 @@ import com.masud.uniqueisland.update.UpdateChecker
 enum class Screen {
     CARDS, EVENTS, GESTURES, LYRICS, SIZE, COLORS, PLAYER_LOOK, PLAYER_CAPSULE, INSTRUCTION, ABOUT, DIAG, LOOK, ANIM, EFFECTS, BANNERS,
     PERMISSIONS, TESTS, NOTIFICATIONS, BEHAVIOR, PAYDIAG, KEEPALIVE, BANKS, NOTIF_APPS, NOTIF_DIAG, FONT, EXTRAS, SEARCH, LAUNCHER, SUPPORT,
+    APP_THEME,
 }
 
 class MainActivity : ComponentActivity() {
@@ -126,6 +134,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SettingsRepo.init(this)
+        AppThemePrefs.init(this)
         openSettingsFrom(intent, navigate = savedInstanceState == null)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
@@ -204,6 +213,8 @@ private fun AppRoot(launcherSettingsRequest: Int) {
         WhatsNewDialog()
 
         Box(Modifier.fillMaxSize().background(Ui.Bg)) {
+            // Aether's liquid glass colour field (or the plain background on the flat theme) behind every screen.
+            ThemedBackdrop()
             val key = stack.lastOrNull()?.name ?: "tab$tab"
             AnimatedContent(
                 targetState = key,
@@ -218,7 +229,7 @@ private fun AppRoot(launcherSettingsRequest: Int) {
                 },
                 label = "nav",
             ) { k ->
-                CompositionLocalProvider(LocalBottomBarHeight provides bottomBarHeight) {
+                CompositionLocalProvider(LocalBottomBarHeight provides bottomBarHeight, LocalOpenScreen provides open) {
                     when (k) {
                         Screen.SEARCH.name -> SearchScreen(searchQuery, { searchQuery = it }, back, open)
                         "tab0" -> HomeScreen(open)
@@ -253,6 +264,7 @@ private fun AppRoot(launcherSettingsRequest: Int) {
                         Screen.NOTIF_DIAG.name -> NotifDiagScreen(back)
                         Screen.FONT.name -> FontScreen(back)
                         Screen.BEHAVIOR.name -> BehaviorScreen(back)
+                        Screen.APP_THEME.name -> AppThemeScreen(back)
                     }
                 }
             }
@@ -272,6 +284,7 @@ private fun AppRoot(launcherSettingsRequest: Int) {
 /** Вкладки: главная, что показывает остров, как он выглядит, и о приложении — отдельно от настроек. */
 private fun tabTitles() = listOf(tr("Главная", "Home"), tr("Функции", "Features"), tr("Оформление", "Appearance"), tr("О приложении", "About"))
 
+/** Aether Island's bottom navigation: a Material 3 bar on the theme's surface with a tinted pill under the tab. */
 @Composable
 private fun BottomBar(selected: Int, onHeightChange: (Dp) -> Unit, onSelect: (Int) -> Unit) {
     val icons = listOf(
@@ -282,98 +295,46 @@ private fun BottomBar(selected: Int, onHeightChange: (Dp) -> Unit, onSelect: (In
     )
     val density = LocalDensity.current
     val titles = tabTitles()
-    val labelStyle = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp)
-    val measurer = rememberTextMeasurer()
-    val tabPadding = 3.dp
-    val panelShape = RoundedCornerShape(22.dp)
-    val (singleLineWidths, wordWidths) = remember(titles, labelStyle, density, measurer) {
-        val measureStyle = labelStyle.copy(fontWeight = FontWeight.SemiBold)
-        val iconWidth = with(density) { 56.dp.roundToPx() }
-        val padding = with(density) { 2 * tabPadding.roundToPx() }
-        fun labelWidth(text: String) = measurer.measure(text, measureStyle, softWrap = false, maxLines = 1).size.width
-        fun tabWidth(textWidth: Int) = maxOf(iconWidth, textWidth) + padding
-        val singleLine = titles.map { tabWidth(labelWidth(it)) }
-        val byWord = titles.map { title -> tabWidth(title.split(' ').maxOf { labelWidth(it) }) }
-        singleLine to byWord
-    }
-    BoxWithConstraints(
-        Modifier
-            .navigationBarsPadding()
-            .onSizeChanged { onHeightChange(with(density) { it.height.toDp() }) }
-            .padding(start = 14.dp, end = 14.dp, bottom = 12.dp)
-            .widthIn(max = 480.dp)
+    val glass = LocalLiquidGlass.current
+    val shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+    NavigationBar(
+        modifier = Modifier
             .fillMaxWidth()
-            .shadow(8.dp, panelShape)
-            .clip(panelShape)
-            .background(Ui.Nav)
-            .border(1.dp, Ui.CardBorder, panelShape)
-            .selectableGroup()
-            .padding(6.dp),
+            .onSizeChanged { onHeightChange(with(density) { it.height.toDp() }) }
+            .then(if (glass) Modifier.clip(shape).aetherCard(shape, Ui.Nav) else Modifier),
+        containerColor = if (glass) androidx.compose.ui.graphics.Color.Transparent else Ui.Nav,
+        tonalElevation = 6.dp,
     ) {
-        val available = constraints.maxWidth
-        val rows = if (wordWidths.sum() <= available) {
-            listOf(titles.indices.toList())
-        } else {
-            titles.indices.chunked(2).flatMap { tabs ->
-                if (tabs.sumOf { wordWidths[it] } <= available) listOf(tabs) else tabs.map { listOf(it) }
-            }
-        }
-        // Leave room for the page when Android puts the app in a short window.
-        val scroll = if (rows.size > 1 && maxHeight < 400.dp) rememberScrollState() else null
-        val stripWidths = singleLineWidths.map { it.coerceAtMost(available) }
-        if (scroll != null) {
-            LaunchedEffect(selected, available, stripWidths) {
-                val start = stripWidths.take(selected).sum()
-                val end = start + stripWidths[selected]
-                if (start < scroll.value) scroll.scrollTo(start)
-                else if (end > scroll.value + available) scroll.scrollTo(end - available)
-            }
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            val visibleRows = if (scroll == null) rows else listOf(titles.indices.toList())
-            visibleRows.forEach { tabs ->
-                val widths = when {
-                    scroll != null -> stripWidths
-                    tabs.sumOf { singleLineWidths[it] } <= available -> singleLineWidths
-                    else -> wordWidths
-                }
-                val spare = (available - tabs.sumOf { widths[it] }).coerceAtLeast(0)
-                val extraPerTab = spare / tabs.size
-                val extraPixels = spare % tabs.size
-                val rowModifier = if (scroll == null) Modifier else Modifier.horizontalScroll(scroll)
-                Row(Modifier.fillMaxWidth().then(rowModifier), verticalAlignment = Alignment.Top) {
-                    tabs.forEachIndexed { column, index ->
-                        val title = titles[index]
-                        val on = index == selected
-                        val tabWidth = widths[index] + extraPerTab + if (column < extraPixels) 1 else 0
-                        val pill by animateColorAsState(if (on) Ui.Primary else Ui.Nav, tween(200), label = "tab")
-                        val tabModifier = if (scroll == null) Modifier.weight(tabWidth.toFloat())
-                        else Modifier.width(with(density) { tabWidth.toDp() })
-                        Column(
-                            tabModifier
-                                .clip(RoundedCornerShape(24.dp))
-                                .selectable(on, role = Role.Tab, onClick = { onSelect(index) })
-                                .padding(horizontal = tabPadding, vertical = 6.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Box(Modifier.size(width = 56.dp, height = 34.dp).clip(CircleShape).background(pill),
-                                contentAlignment = Alignment.Center) {
-                                Icon(icons[index], title, tint = if (on) Ui.OnPrimary else Ui.Text, modifier = Modifier.size(26.dp))
-                                val features = when (index) {
-                                    1 -> NewFeature.functions
-                                    2 -> NewFeature.appearance
-                                    else -> emptySet()
-                                }
-                                NewFeatureDot(features, Modifier.align(Alignment.TopEnd).padding(top = 5.dp, end = 5.dp),
-                                    color = if (on) Ui.OnPrimary else Tile.Orange)
-                            }
-                            Spacer(Modifier.height(4.dp))
-                            Text(title, color = if (on) Ui.Text else Ui.Sub, style = labelStyle,
-                                fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium, textAlign = TextAlign.Center)
+        titles.forEachIndexed { index, title ->
+            val on = index == selected
+            NavigationBarItem(
+                selected = on,
+                onClick = { onSelect(index) },
+                icon = {
+                    Box {
+                        Icon(icons[index], contentDescription = null, modifier = Modifier.size(24.dp))
+                        val features = when (index) {
+                            1 -> NewFeature.functions
+                            2 -> NewFeature.appearance
+                            else -> emptySet()
                         }
+                        NewFeatureDot(features, Modifier.align(Alignment.TopEnd).padding(top = 0.dp, end = 0.dp),
+                            color = Tile.Orange)
                     }
-                }
-            }
+                },
+                label = {
+                    Text(title, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp))
+                },
+                alwaysShowLabel = true,
+                colors = NavigationBarItemDefaults.colors(
+                    indicatorColor = Ui.PrimaryContainer,
+                    selectedIconColor = Ui.Primary,
+                    selectedTextColor = Ui.Primary,
+                    unselectedIconColor = Ui.Sub,
+                    unselectedTextColor = Ui.Sub,
+                ),
+            )
         }
     }
 }

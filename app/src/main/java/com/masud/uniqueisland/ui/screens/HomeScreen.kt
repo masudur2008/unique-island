@@ -1,4 +1,5 @@
 package com.masud.uniqueisland.ui.screens
+import com.masud.uniqueisland.ui.aetherCard
 
 import android.Manifest
 import android.app.PendingIntent
@@ -42,6 +43,7 @@ import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -166,15 +168,16 @@ fun HomeScreen(open: (Screen) -> Unit) {
             )
         }
 
-        ToggleCard(
-            Icons.Rounded.PowerSettingsNew,
-            tr("Остров включён", "Island on"),
-            when {
+        MasterPowerCard(
+            title = tr("Остров включён", "Island on"),
+            description = when {
                 !perms.accessibility -> tr("Сначала включите службу в спец. возможностях", "First turn on the service in Accessibility")
                 running -> tr("Капсула показывается над камерой", "The capsule shows over the camera")
                 else -> tr("Служба запускается…", "The service is starting…")
             },
-            s.enabled, color = Tile.Green,
+            enabled = s.enabled,
+            perms = perms,
+            onSetup = { open(Screen.PERMISSIONS) },
         ) { v -> SettingsRepo.update { copy(enabled = v) } }
 
         Group {
@@ -197,6 +200,70 @@ fun HomeScreen(open: (Screen) -> Unit) {
     }
 }
 
+/**
+ * Aether Island's master power card: the island switch with its state, and — while something required is missing —
+ * one chip per permission and a «grant» strip that opens the permissions screen.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun MasterPowerCard(
+    title: String,
+    description: String,
+    enabled: Boolean,
+    perms: PermState,
+    onSetup: () -> Unit,
+    onChange: (Boolean) -> Unit,
+) {
+    val warn = Color(0xFFE88C25)
+    Column(Modifier.fillMaxWidth().aetherCard(RoundedCornerShape(20.dp))) {
+        GroupToggleRow(title, description, enabled, onChange)
+        if (!perms.accessibility || !perms.notifications) {
+            androidx.compose.foundation.layout.FlowRow(
+                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                SetupChip(tr("Спец. возможности", "Accessibility"), perms.accessibility, onSetup)
+                SetupChip(tr("Уведомления", "Notifications"), perms.notifications, onSetup)
+            }
+            Row(
+                Modifier.fillMaxWidth().clickable(onClick = onSetup).background(warn.copy(alpha = 0.08f))
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Warning, null, tint = warn, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.size(6.dp))
+                Text(tr("Выдать нужные разрешения", "Grant required permissions"), color = warn,
+                    style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+@Composable
+private fun GroupToggleRow(title: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    // The same switch row as every other toggle, without a card of its own: the master card frames it.
+    com.masud.uniqueisland.ui.InlineGroup {
+        com.masud.uniqueisland.ui.GroupToggle(Pos.Single, Icons.Rounded.PowerSettingsNew, title, description, checked,
+            color = Tile.Green, onChange = onChange)
+    }
+}
+
+@Composable
+private fun SetupChip(label: String, granted: Boolean, onClick: () -> Unit) {
+    val color = if (granted) Color(0xFF0F9F6E) else Color(0xFFE88C25)
+    Row(
+        Modifier.clip(RoundedCornerShape(20.dp)).background(color.copy(alpha = 0.12f)).clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(if (granted) "\u2713" else "!", color = color, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.size(4.dp))
+        Text(label, color = color, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
 /** Первый шаг на главной: пока служба спец. возможностей выключена. */
 @Composable
 private fun StartCard(onOpen: () -> Unit, onHelp: () -> Unit) {
@@ -204,9 +271,9 @@ private fun StartCard(onOpen: () -> Unit, onHelp: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(Ui.Primary.copy(alpha = 0.14f))
-            .border(1.dp, Ui.Primary.copy(alpha = 0.35f), RoundedCornerShape(28.dp))
+            .border(1.dp, Ui.Primary.copy(alpha = 0.35f), RoundedCornerShape(20.dp))
             .padding(20.dp),
     ) {
         Text(tr("Включите остров", "Turn on the island"), color = Ui.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
@@ -263,7 +330,7 @@ internal fun restrictedHelp(): String = tr(
 @Composable
 private fun DoubleBannerCard(app: String, onFix: () -> Unit, onHide: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Ui.Card).padding(20.dp),
+        Modifier.fillMaxWidth().aetherCard(RoundedCornerShape(20.dp)).padding(20.dp),
     ) {
         Text(tr("Сообщения приходят дважды?", "Messages show up twice?"), color = Ui.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
@@ -367,7 +434,7 @@ fun TestsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun DemoTile(d: Demo, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.clip(RoundedCornerShape(12.dp)).background(Ui.Card).clickable(onClick = onClick).padding(14.dp)) {
+    Column(modifier.aetherCard(RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(14.dp)) {
         ItemIcon(d.icon, d.color)
         Spacer(Modifier.height(8.dp))
         Text(d.title, color = Ui.Text, style = MaterialTheme.typography.titleMedium)

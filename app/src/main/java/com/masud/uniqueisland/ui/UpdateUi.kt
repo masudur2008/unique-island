@@ -70,7 +70,7 @@ fun UpdateSection() {
     val release = (state as? UpdateState.Available)?.release ?: return
     var notes by remember(release.version) { mutableStateOf(false) }
 
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Ui.Card).padding(18.dp)) {
+    Column(Modifier.fillMaxWidth().aetherCard(RoundedCornerShape(20.dp)).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(18.dp)).background(Ui.Primary), contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.SystemUpdate, null, tint = Ui.OnPrimary, modifier = Modifier.size(26.dp))
@@ -194,7 +194,7 @@ fun NotesDialog(onDismiss: () -> Unit) {
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Ui.Card,
+        containerColor = Ui.Dialog,
         titleContentColor = Ui.Text,
         title = { Text(trf("Что нового в {0}", "What's new in {0}", current)) },
         text = {
