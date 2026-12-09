@@ -26,7 +26,7 @@ class UpdateSecurityDeviceTest {
         val savedDownload = UpdateChecker.download.value
         try {
             File(context.applicationInfo.sourceDir).copyTo(file, overwrite = true)
-            val release = Release(version, "", "https://github.com/masudur0411/unique-island/releases/download/v$version/UniqueIsland.apk", "", file.length())
+            val release = Release(version, "", "https://github.com/masudur2008/unique-island/releases/download/v$version/UniqueIsland.apk", "", file.length())
             instrumentation.runOnMainSync {
                 UpdateChecker.state.value = UpdateState.Error("offline recheck")
                 UpdateChecker.download.value = DownloadState.Ready(file)

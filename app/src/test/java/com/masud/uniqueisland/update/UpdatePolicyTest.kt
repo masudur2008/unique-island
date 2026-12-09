@@ -4,7 +4,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class UpdatePolicyTest {
-    private val repo = "https://github.com/masudur0411/unique-island/releases/download"
+    private val repo = "https://github.com/masudur2008/unique-island/releases/download"
 
     @Test fun releaseIgnoresForeignAndDebugAssetsAndKeepsTheRealApk() {
         val result = UpdateChecker.parseRelease("""{
