@@ -1,0 +1,84 @@
+# 🏝️ Unique Island
+
+**A capsule around the camera of any Android phone** — notifications with reply, music with synced lyrics,
+timers, calls, download progress, payments, navigation, charging and system events.
+
+[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-6C5CE7?style=for-the-badge&labelColor=1C1B22)](https://github.com/masudur0411/unique-island/releases/latest)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
+![No ads](https://img.shields.io/badge/ads-0-black?style=flat-square)
+
+## Features
+
+| Card | In the capsule | On tap |
+|---|---|---|
+| 🎵 **Music** | Artwork, sound wave, synced lyrics, seeking, ⏪ ⏸ ⏩, audio output | Full player with the Waves style |
+| ⏱️ **Timer & stopwatch** | Remaining time ring, pause, alarm | Round dial to set a timer |
+| 🔔 **Notifications** | App icon, title, quick reply right inside the capsule | Open the app or reply |
+| 📞 **Calls** | Number, contact name, answer and decline | Back to the call |
+| 💳 **Payments** | “Hold near reader”, then the paid amount | — |
+| 🧭 **Navigation** | Distance to the next turn, street, arrival time | — |
+| ⬇️ **Downloads** | Icon and progress ring | — |
+| 🔦 **Flashlight · charging · weather** | Brightness slider, charge state, current weather | — |
+
+Also: internet speed, screen recording, hotspot, Bluetooth/headset/USB/airplane events, and a second
+activity that collapses into a floating bubble next to the island.
+
+## Install
+
+1. Download `UniqueIsland.apk` from [Releases](https://github.com/masudur0411/unique-island/releases/latest).
+2. Open it on the phone. Android may ask you to allow installing from this source — allow it.
+3. **Allow restricted settings** when the system offers it (Settings → Apps → Unique Island → ⋮).
+4. Turn on **Accessibility → Unique Island** so the capsule can be drawn, and **Notification access**
+   so music, timers and downloads appear.
+5. Grant the remaining permissions the setup wizard asks for.
+
+> Play Protect may warn about any app installed outside Google Play that uses accessibility.
+> That is expected — the source is here for you to check.
+
+## Requirements
+
+- Android 8.0 (API 26) or newer
+- No root required. Optional **Shizuku** unlocks the face-only mode.
+
+## Build from source
+
+```bash
+./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease      # unsigned: CI adds the release signature
+```
+
+The signing key is never stored in the repository. The release is signed by CI with the key from the
+GitHub secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD`; the certificate fingerprint is checked against
+the `SIGNING_CERT_SHA256` repository variable. See [docs/SIGNING.md](docs/SIGNING.md).
+
+## Project layout
+
+```
+app/src/main/java/com/masud/uniqueisland/
+├── island/     capsule UI: overlay, compact and expanded states, animations
+├── service/    accessibility service, media, calls, notifications, clock screens
+├── ui/         app screens, setup wizard, shared components
+├── data/       settings, repositories, feature discovery
+├── core/       system helpers, language, geometry
+├── face/       camera-area face mode (Shizuku)
+├── lyrics/     synced lyrics providers
+└── update/     in-app update checker
+```
+
+## Community
+
+News, help and builds: **https://t.me/aether_family**
+
+## Credits
+
+- Font **Inter** — SIL OFL 1.1
+- Icons **Ionicons** — MIT
+- **Shizuku** API — for the optional face-only mode
+- Idea and behaviour inspired by the PC version
+  [Dynamic Island for Windows](https://github.com/mihailkotovski/DynamicIsland)
+
+## License
+
+© 2026 Masud. All rights reserved. The source is public for transparency; builds are free to install.
