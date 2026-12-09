@@ -175,7 +175,7 @@ class FollowupRegressionTest {
             val diagnostic = runCatching {
                 val connection = com.masud.uniqueisland.security.openTrustedHttps(
                     "https://api.open-meteo.com/v1/forecast?latitude=55.75&longitude=37.62&current=temperature_2m,weather_code",
-                    7000, 7000, mapOf("User-Agent" to "UniqueIsland/1.7.0"))
+                    7000, 7000, mapOf("User-Agent" to "UniqueIsland/2.0.0"))
                 try { "HTTP ${connection.responseCode}" } finally { connection.disconnect() }
             }.fold({ it }, { "${it.javaClass.simpleName}: ${it.message?.take(180)}" })
             InstrumentationRegistry.getInstrumentation().sendStatus(2, android.os.Bundle().apply {

@@ -193,7 +193,7 @@ object WeatherRepo {
         }
     }
     private suspend fun get(url: String): String = withContext(Dispatchers.IO) {
-        val c = openTrustedHttps(url, 7000, 7000, mapOf("User-Agent" to "UniqueIsland/1.7.0"))
+        val c = openTrustedHttps(url, 7000, 7000, mapOf("User-Agent" to "UniqueIsland/2.0.0"))
         try {
             check(c.responseCode == 200)
             c.inputStream.use { it.readUtf8Bounded(1_000_000) }
