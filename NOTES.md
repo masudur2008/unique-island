@@ -1,10 +1,9 @@
-**Unique Island 2.1.0** — new look.
+**Unique Island 2.1.1**
 
-- App screens redesigned in the Aether Island "liquid glass" style: glass cards, new header with a status pill, power card on Home, round back buttons, Inter Display titles.
-- New **Appearance → App theme**: System / Light / Dark, liquid glass on/off, Material You and accent colour.
-- In-app updates now check **masudur2008/unique-island**.
-- Licence: GPL-3.0 (see NOTICE.md).
+- In-app updates and all project links now use the new GitHub account **sxftsumo/unique-island**.
+- Everything else is the same as 2.1.0 (liquid-glass app screens, App theme settings).
 
-Island engine and all features are unchanged. Signed with the same key as 2.0.0, so it installs as an update.
+If you are on 2.1.0 or older, install this one by hand once; after that, updates arrive in the app.
+Signed with the same key as 2.0.0 and 2.1.0, so it installs as an update.
 
 **Install:** download UniqueIsland.apk below and open it on your phone.
