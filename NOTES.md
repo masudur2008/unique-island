@@ -1,16 +1,10 @@
+**Unique Island 2.1.0** — new look.
 
-First release of **Unique Island**.
+- App screens redesigned in the Aether Island "liquid glass" style: glass cards, new header with a status pill, power card on Home, round back buttons, Inter Display titles.
+- New **Appearance → App theme**: System / Light / Dark, liquid glass on/off, Material You and accent colour.
+- In-app updates now check **masudur2008/unique-island**.
+- Licence: GPL-3.0 (see NOTICE.md).
 
-- New identity: application ID `com.masud.uniqueisland`, new app name and icon label.
-- English-only interface: the old multi-language tables and the language picker were removed.
-- Community screen now links to the new Telegram chat.
-- In-app updates point at this repository.
-- Rebuilt from source with a fresh signing key.
-
-### Upgrading
-
-This is a new application ID, so Android installs it next to any older version. Uninstall the old app
-first — otherwise two islands will draw at the same time — then grant Accessibility and notification
-access again.
+Island engine and all features are unchanged. Signed with the same key as 2.0.0, so it installs as an update.
 
 **Install:** download UniqueIsland.apk below and open it on your phone.
