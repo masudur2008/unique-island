@@ -1,14 +1,15 @@
 name: Build aether-ui (unsigned)
 
-# Builds the Aether-look branch without any key: release (unsigned, zipaligned) and debug APKs plus the build logs
-# as workflow artifacts. Nothing is pushed or published; signing happens outside GitHub.
+# Builds the Aether-look branch without any key: release (unsigned, zipaligned) and debug APKs plus the build logs.
+# They go to the orphan branch `aether-ui-unsigned` (the account's artifact storage can be full) and, when there is
+# room, also as workflow artifacts. Nothing is signed or released; signing happens outside GitHub.
 on:
   push:
     branches: [aether-ui]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -37,13 +38,30 @@ jobs:
           "$bt/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk out/app-release-aligned.apk
           cp app/build/outputs/apk/debug/app-debug.apk out/app-debug.apk
           echo "$GITHUB_SHA" > out/SOURCE_SHA
+      - name: Push APKs and logs to the aether-ui-unsigned branch
+        if: always()
+        run: |
+          mkdir -p /tmp/pub
+          cp -r out/. /tmp/pub/ 2>/dev/null || true
+          mkdir -p /tmp/pub/logs && cp -r logs/. /tmp/pub/logs/ 2>/dev/null || true
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan aether-ui-unsigned
+          git rm -rfq .
+          git clean -fdxq
+          cp -r /tmp/pub/. .
+          git add -A
+          git commit -qm "aether-ui unsigned build for $GITHUB_SHA (run $GITHUB_RUN_ID)"
+          git push -f origin aether-ui-unsigned
       - name: Upload build logs
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: build-logs
           path: logs/
       - name: Upload APKs
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: unique-island-aether-ui-apks
