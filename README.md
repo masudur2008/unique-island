@@ -3,7 +3,8 @@
 **A capsule around the camera of any Android phone** — notifications with reply, music with synced lyrics,
 timers, calls, download progress, payments, navigation, charging and system events.
 
-[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-6C5CE7?style=for-the-badge&labelColor=1C1B22)](https://github.com/masudur0411/unique-island/releases/latest)
+[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-6C5CE7?style=for-the-badge&labelColor=1C1B22)](https://github.com/masudur2008/unique-island/releases/latest)
+![Signed release](https://img.shields.io/badge/release-signed-2ea44f?style=flat-square)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
@@ -27,7 +28,7 @@ activity that collapses into a floating bubble next to the island.
 
 ## Install
 
-1. Download `UniqueIsland.apk` from [Releases](https://github.com/masudur0411/unique-island/releases/latest).
+1. Download `UniqueIsland.apk` from [Releases](https://github.com/masudur2008/unique-island/releases/latest).
 2. Open it on the phone. Android may ask you to allow installing from this source — allow it.
 3. **Allow restricted settings** when the system offers it (Settings → Apps → Unique Island → ⋮).
 4. Turn on **Accessibility → Unique Island** so the capsule can be drawn, and **Notification access**
@@ -46,12 +47,27 @@ activity that collapses into a floating bubble next to the island.
 
 ```bash
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease      # unsigned: CI adds the release signature
+./gradlew assembleRelease      # unsigned release APK
 ```
 
-The signing key is never stored in the repository. The release is signed by CI with the key from the
-GitHub secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD`; the certificate fingerprint is checked against
-the `SIGNING_CERT_SHA256` repository variable. See [docs/SIGNING.md](docs/SIGNING.md).
+## How releases are made
+
+The signing key is **never** stored in this repository.
+
+1. Every push to `main` runs **Build unsigned release APK**: CI builds `assembleRelease`, zip-aligns it
+   and puts `app-release-aligned.apk` on the `unsigned` branch.
+2. The APK is signed outside GitHub with `apksigner` (key alias `uniqueisland`).
+3. The signed `UniqueIsland.apk` is pushed to the `signed` branch together with `TAG` and `NOTES.md`,
+   and **Publish signed release** turns it into a GitHub release.
+
+Release certificate SHA-256:
+
+```text
+29978d6d43570e3547d4cd398d4ffb48721421da562177d65b8ed965603204f2
+```
+
+Every future update must be signed with this same key, otherwise Android refuses to install it over
+the old version. See [docs/SIGNING.md](docs/SIGNING.md) for how to back the key up.
 
 ## Project layout
 
