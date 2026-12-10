@@ -154,7 +154,7 @@ internal fun Modifier.bouncePress(interaction: MutableInteractionSource): Modifi
 private fun Modifier.settingsSurface() = aetherCard(SettingsGroupShape)
 
 @Composable
-private fun IslandSwitch(checked: Boolean, enabled: Boolean = true) {
+internal fun IslandSwitch(checked: Boolean, enabled: Boolean = true) {
     Box(Modifier.size(width = 42.dp, height = 26.dp), contentAlignment = Alignment.Center) {
         Switch(
             checked = checked,

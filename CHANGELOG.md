@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.2.0]
+
+New lyrics sources, and lyrics features ported from **Aether Island** (GPL-3.0).
+
+- **KuGou** lyrics source — synced LRC, strong for Hindi / Bollywood and Asian music.
+- **BiniLyrics (lrc.red)** lyrics source — Apple Music timings (word-synced where available), shown line by line;
+  long instrumental pauses now show "• • •".
+- **Settings → Lyrics → Sources**: choose the lookup order (LRCLIB, BiniLyrics, KuGou, NetEase by default) and switch
+  each source on or off. Each new source has a short timeout, and the next one is tried when a source fails.
+- **Offline lyrics** — lyrics that loaded once are saved on the phone and show again without internet; can be
+  switched off, and "Clear saved lyrics" removes them. *Ported from AetherIsland (GPL-3.0).*
+- **Lyrics share card** — "Share" under the lyrics line makes a picture of the current lines and opens the share
+  sheet. *Ported from AetherIsland (GPL-3.0).*
+- TTML lyrics parser *ported from AetherIsland (GPL-3.0)*; KuGou credit trimming follows AetherIsland's approach.
+
+Credits: Aether Island by masudur0411 (<https://github.com/masudur0411/AetherIsland>), based on Smart Island by
+Animesh Gupta — GPL-3.0. See NOTICE.md.
+
 ## [2.1.1]
 
 - In-app updates and all project links now use the new GitHub account **sxftsumo/unique-island**

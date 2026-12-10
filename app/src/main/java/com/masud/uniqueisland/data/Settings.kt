@@ -388,6 +388,14 @@ data class IslandSettings(
     // Текст песен
     val lyricsEnabled: Boolean = true,
     val lyricsScroll: Boolean = false,
+    /** 2.2.0: lookup order of lyrics sources (ids of [com.masud.uniqueisland.lyrics.LyricsSource]). */
+    val lyricsSources: List<String> = com.masud.uniqueisland.lyrics.LyricsSource.DEFAULT_ORDER,
+    /** 2.2.0: sources switched off in Settings → Lyrics. */
+    val lyricsSourcesOff: List<String> = emptyList(),
+    /** 2.2.0 (from Aether Island): lyrics that loaded once are saved on the phone and show without internet. */
+    val lyricsOffline: Boolean = true,
+    /** 2.2.0 (from Aether Island): "Share" on the lyrics line makes a picture card of the current lines. */
+    val lyricsShare: Boolean = true,
 
     // Поведение
     val hideIdle: Boolean = false,

@@ -103,6 +103,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -120,6 +121,7 @@ import com.masud.uniqueisland.core.CallInfo
 import com.masud.uniqueisland.core.ChronoInfo
 import com.masud.uniqueisland.core.RecordingKind
 import com.masud.uniqueisland.core.Controls
+import com.masud.uniqueisland.lyrics.LyricsShare
 import com.masud.uniqueisland.core.IslandBus
 import com.masud.uniqueisland.core.Lang
 import com.masud.uniqueisland.core.LiveInfo
@@ -325,10 +327,34 @@ private fun MediaLyrics(m: MediaInfo, s: IslandSettings, lyrics: Lyrics?, clock:
     if (lines != null) {
         Spacer(Modifier.height(14.dp))
         KaraokeLine(lines, m.positionAt(clock.value), s, m.playing, m.durationMs)
+        if (s.lyricsShare) LyricsShareChip(m, lines, clock)
     } else if (s.lyricsEnabled && status?.first == m.key) {
         Spacer(Modifier.height(12.dp))
         Text(if (status?.second == LyricsStatus.LOADING) tr("Ищу текст песни…", "Looking for lyrics…") else tr("Текст песни не найден", "No lyrics found"),
             color = Color.White.copy(alpha = 0.35f), fontSize = 13.sp)
+    }
+}
+
+/** 2.2.0, from Aether Island v1.2: a picture card of the current lyric lines for the share sheet. */
+@Composable
+private fun LyricsShareChip(m: MediaInfo, lyrics: Lyrics, clock: State<Long>) {
+    val context = LocalContext.current
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.End) {
+        Text(
+            tr("Поделиться", "Share"), color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold.island, maxLines = 1,
+            modifier = Modifier
+                .clip(RoundedCornerShape(10.dp))
+                .clickable(onClickLabel = tr("Поделиться карточкой с текстом", "Share a lyrics card")) {
+                    val picked = if (lyrics.synced) {
+                        LyricsShare.pickSynced(lyrics.lines, lyrics.indexAt(m.positionAt(clock.value)))
+                    } else {
+                        LyricsShare.pickPlain(lyrics.lines)
+                    }
+                    if (LyricsShare.share(context, m.title.ifBlank { "Song" }, m.artist, picked, m.accent.toArgb())) Controls.collapse()
+                }
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+        )
     }
 }
 

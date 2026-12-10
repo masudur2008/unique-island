@@ -99,7 +99,7 @@ class LyricsLookupTest {
         Stub.responder = { u -> if (u.host == "lrclib.net") Reply(429, headers = mapOf("Retry-After" to "120")) else Reply(404) }
         assertNull(find())
         assertEquals(1, Stub.requests.count { it.host == "lrclib.net" })
-        assertNull(LyricsRepo.find("Different track", ARTIST, ALBUM, 193_000))
+        assertNull(LyricsRepo.find("Different track", ARTIST, ALBUM, 193_000, sources = CLASSIC))
         assertEquals("Changing tracks cannot bypass provider backoff", 1, Stub.requests.count { it.host == "lrclib.net" })
     }
 
@@ -185,7 +185,10 @@ class LyricsLookupTest {
         assertEquals(Long.MAX_VALUE, lyricsRetryAfterMillis(Long.MAX_VALUE.toString()))
     }
 
-    private suspend fun find(refresh: Boolean = false) = LyricsRepo.find(TITLE, ARTIST, ALBUM, 193_000, refresh)
+    private suspend fun find(refresh: Boolean = false) = LyricsRepo.find(TITLE, ARTIST, ALBUM, 193_000, refresh, sources = CLASSIC)
+
+    /** These cases cover the original LRCLIB → NetEase chain; the 2.2.0 sources have their own tests. */
+    private val CLASSIC = listOf(LyricsSource.LRCLIB, LyricsSource.NETEASE)
 
     private fun record(synced: Boolean) = JSONObject().put("trackName", TITLE).put("artistName", ARTIST)
         .put("albumName", ALBUM).put("duration", 194.0).put("plainLyrics", "Synthetic plain text")

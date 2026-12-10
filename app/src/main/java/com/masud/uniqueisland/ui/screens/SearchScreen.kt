@@ -95,7 +95,7 @@ private fun searchCatalog(): List<SearchItem> {
         SearchItem(tr("Удалить уведомление", "Dismiss notification"), features, Screen.GESTURES, "удаление жест долгое нажатие dismiss delete notification long press"),
         SearchItem(tr("Жесты", "Gestures"), features, Screen.GESTURES, "нажатие свайп двойное вибрация gesture swipe tap double haptics"),
         SearchItem(tr("Прокрутить наверх", "Scroll to top"), features, Screen.GESTURES, "прокрутка начало страницы список gesture scroll page list top"),
-        SearchItem(tr("Текст песен", "Lyrics"), features, Screen.LYRICS, "Spotify синхронизация задержка lyrics synchronization offset"),
+        SearchItem(tr("Текст песен", "Lyrics"), features, Screen.LYRICS, "Spotify синхронизация задержка lyrics synchronization offset sources KuGou lrc.red BiniLyrics LRCLIB NetEase offline share card"),
         SearchItem(tr("Системные плашки", "System banners"), features, Screen.BANNERS, "дубли уведомлений heads up duplicate notifications"),
         SearchItem(tr("Дополнительная панель", "Extra controls"), features, Screen.EXTRAS, "ярлыки контакты погода шаги часы громкость яркость weather steps clock shortcuts contacts volume brightness"),
         SearchItem(tr("Сводка", "Brief"), features, Screen.EXTRAS, "часы дата шаги погода страницы clock date steps weather pages"),

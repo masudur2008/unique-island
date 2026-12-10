@@ -21,7 +21,24 @@ Code ported or adapted from Aether Island / Smart Island, with the original noti
   bottom navigation patterns (re-implemented after Aether's `SmartIslandHomeScreen`, `CollapsibleCard`,
   `ClickableRowItem` and `GlassComponents`).
 
+Since version 2.2.0, ported from Aether Island (GPL-3.0), with the original notices kept in each file:
+
+- `app/src/main/java/com/masud/uniqueisland/lyrics/LyricsDiskCache.kt` — offline lyrics (Aether Island v1.2
+  `util/LyricsDiskCache.kt`; package renamed, adapted to Unique Island's lyric model).
+- `app/src/main/java/com/masud/uniqueisland/lyrics/LyricsShare.kt` — the lyrics share card (Aether Island v1.2
+  `util/LyricsShare.kt`; package renamed, Unique Island's FileProvider and footer, track accent colour).
+- `app/src/main/java/com/masud/uniqueisland/lyrics/TtmlLyrics.kt` — the Apple-Music TTML parser used for
+  BiniLyrics / lrc.red (from Aether Island's `util/Lyrics.kt`, itself ported from MH Music; output adapted to
+  Unique Island's line model).
+- The KuGou lookup in `lyrics/LyricsRepo.kt` follows the approach of Aether Island's `util/Lyrics.kt` (song search →
+  lyrics candidates → base64 LRC download, songwriter-credit trimming), re-written for Unique Island.
+
 The island overlay engine and its services are Unique Island's own code and were not taken from Aether Island.
+
+## Lyrics services
+
+Lyrics are fetched at run time from LRCLIB (lrclib.net), BiniLyrics (lrc.red), KuGou (kugou.com) and NetEase
+(music.163.com). No lyrics are bundled with the app; each source can be switched off in Settings → Lyrics.
 
 ## Fonts
 

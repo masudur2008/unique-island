@@ -2,4 +2,6 @@
 <!-- Скачанное обновление лежит в кэше приложения; отсюда его открывает системная установка -->
 <paths>
     <cache-path name="update" path="update/" />
+    <!-- Lyrics share card (2.2.0): the picture handed to the share sheet -->
+    <cache-path name="lyrics_share" path="lyrics_share/" />
 </paths>

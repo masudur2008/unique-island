@@ -31,7 +31,7 @@ internal object RhythmCatalog {
     private const val MAX_RESPONSE_BYTES = 1_048_576
     private val uuid = Regex("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
     private val creditSeparator = Regex("""[,;&]|(?:\s+|\s*[\[(]\s*)(?:feat\.?|ft\.?|featuring)\s+""", RegexOption.IGNORE_CASE)
-    private val headers = mapOf("User-Agent" to "UniqueIsland/2.1.1 (https://github.com/sxftsumo/unique-island)", "Accept" to "application/json")
+    private val headers = mapOf("User-Agent" to "UniqueIsland/2.2.0 (https://github.com/sxftsumo/unique-island)", "Accept" to "application/json")
     private val mutex = Mutex()
     private val recent = LinkedHashMap<RhythmQuery, List<Long>?>(24, 0.75f, true)
     private var nextRequestAt = 0L

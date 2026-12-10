@@ -79,7 +79,7 @@ app/src/main/java/com/masud/uniqueisland/
 ├── data/       settings, repositories, feature discovery
 ├── core/       system helpers, language, geometry
 ├── face/       camera-area face mode (Shizuku)
-├── lyrics/     synced lyrics providers
+├── lyrics/     synced lyrics providers (LRCLIB, lrc.red, KuGou, NetEase), offline cache, share card
 └── update/     in-app update checker
 ```
 
@@ -90,7 +90,9 @@ News, help and builds: **https://t.me/aether_family**
 ## Credits
 
 - App screens styled after **Aether Island** by masudur0411 (<https://github.com/masudur0411/AetherIsland>),
-  based on **Smart Island** by Animesh Gupta — GPL-3.0. See [NOTICE.md](NOTICE.md)
+  based on **Smart Island** by Animesh Gupta — GPL-3.0. Offline lyrics, the lyrics share card and the TTML
+  lyrics parser (2.2.0) are ported from Aether Island too. See [NOTICE.md](NOTICE.md)
+- Lyrics from **LRCLIB**, **BiniLyrics (lrc.red)**, **KuGou** and **NetEase** — order and on/off in Settings → Lyrics
 - Fonts **Inter** and **Inter Display** — SIL OFL 1.1
 - Icons **Ionicons** — MIT
 - **Shizuku** API — for the optional face-only mode
